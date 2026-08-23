@@ -6,7 +6,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 
 import "./styles/tokens.css";

@@ -7,10 +7,9 @@ Every colour and type decision in the app derives from this document. If
 something isn't specified here, it isn't in the system yet — add it here first,
 then build it.
 
-> **This is v2.** The first version was a light "specialty coffee lab" palette
-> (Porcelain / Verdigris / Crema, Schibsted Grotesk + Source Serif). It was
-> replaced wholesale with the dark, amber-accented system below. Section 12
-> records what changed and why.
+> **This is v3.** v1 was a light "specialty coffee lab" palette; v2 was dark with
+> an amber accent. v3 is the current system: dark ground, one emerald signal,
+> Geist, and headings set at weight 400. Section 12 records what changed.
 
 ---
 
@@ -21,18 +20,22 @@ differentiator is that **the agent decides which research tools it needs**
 instead of running a fixed pipeline. Everything in the design serves that claim.
 
 The visual direction is an **instrument panel running at night**: near-black
-ground, one amber signal, generous space, and values set in mono wherever you
-would compare them across rows. Dark is the default, not a theme option —
-this is a tool people leave open while the agent works, and the interface
-should recede until something needs them.
+ground, one emerald signal, generous space, and values set in mono wherever you
+would compare them across rows. Dark is the default, not a theme option — this
+is a tool people leave open while the agent works, and the interface should
+recede until something needs them.
+
+Headings sit at **weight 400**, not 600. That lightness is the defining move of
+the whole system; setting them bold turns it into a different, much heavier
+product. If a screen feels wrong and you can't say why, check the heading
+weight first.
 
 **The single job of the interface:** make the agent's reasoning legible, then
 get out of the way of the report.
 
 ### Anti-defaults — do not build these
 
-1. Purple/indigo gradient SaaS. No gradient fills except the single radial wash
-   behind the closing call to action.
+1. Purple/indigo gradient SaaS. No gradient fills anywhere.
 2. Glassmorphism, frosted panels, or blur as a hierarchy device.
 3. An icon per feature. The app has no icon language; the rail uses mono glyphs
    and nothing else does.
@@ -51,20 +54,20 @@ Near-black, faintly cool, so amber reads warm against it rather than muddy.
 
 | Token | Dark | Light | Role |
 |---|---|---|---|
-| `--bg` | `#0A0A0A` | `#FBFBFA` | Page |
-| `--surface` | `#121212` | `#FFFFFF` | Cards, panels, tables |
-| `--surface-raised` | `#191919` | `#FFFFFF` | Hover, inputs, the layer above a card |
-| `--surface-sunken` | `#070707` | `#F2F2F0` | Rail, table headers |
-| `--surface-inset` | `#060707` | `#0A0A0A` | The extraction log. **Dark in both themes.** |
+| `--bg` | `#0A0A0A` | `#FFFFFF` | Page |
+| `--surface` | `#111111` | `#FAFAFA` | Cards, panels, tables |
+| `--surface-raised` | `#161616` | `#FFFFFF` | Hover, inputs, the layer above a card |
+| `--surface-sunken` | `#0C0C0C` | `#F4F4F4` | Rail, table headers, footer |
+| `--surface-inset` | `#0C0C0C` | `#0A0A0A` | Log and artifact panels. **Dark in both themes.** |
 
 ### Text
 
 | Token | Dark | Light |
 |---|---|---|
-| `--text` | `#FAFAFA` | `#0F0F0F` |
-| `--text-secondary` | `#A1A1A1` | `#575757` |
-| `--text-muted` | `#8A8A8A` | `#6B6B6B` |
-| `--text-on-accent` | `#0A0A0A` | `#FFFFFF` |
+| `--text` | `#EDEDED` | `#0A0A0A` |
+| `--text-secondary` | `#A1A1A1` | `#525252` |
+| `--text-muted` | `#8F8F8F` | `#616161` |
+| `--text-on-accent` | `#04150F` | `#FFFFFF` |
 
 `--text-on-accent` is theme-dependent and the two values are opposites. In dark
 mode the amber fill is light and takes a near-black label; in light mode the
@@ -73,19 +76,20 @@ surface.**
 
 ### Signal
 
-Amber is the product's one loud colour. It marks two things and nothing else:
+Emerald is the product's one loud colour. It marks two things and nothing else:
 **the agent is working**, and **this is the single next action on the screen**.
 
 | Token | Dark | Light | Role |
 |---|---|---|---|
-| `--accent` | `#F99C00` | `#8A4D00` | Primary action, active nav, running state, eyebrows |
-| `--accent-hover` | `#FFB01F` | `#703E00` | |
-| `--accent-soft` | 12% amber | 9% amber | Tinted background behind an accent label |
-| `--accent-line` | 32% amber | 28% amber | Border on an accented surface |
-| `--success` | `#10B981` | `#047857` | Complete, fresh, strong fit |
+| `--accent` | `#10B981` | `#036A4C` | Primary action, active nav, running state, highlights |
+| `--accent-hover` | `#34D399` | `#02543D` | |
+| `--accent-soft` | 8% emerald | 8% emerald | Tinted background behind an accent label |
+| `--accent-line` | 35% emerald | 30% emerald | Border on an accented surface |
+| `--success` | `#10B981` | `#036A4C` | Complete, fresh, strong fit |
+| `--warn` | `#F5A524` | `#8A5A00` | Aging cache, follow-up coming due |
 | `--danger` | `#F87171` | `#B3261E` | Failure, stale, destructive |
 
-If you find amber in a third context, that context is wrong. Within a
+If you find the accent in a third context, that context is wrong. Within a
 sanctioned one a list may legitimately show several — the company library marks
 every aging entry, because marking one would make the column useless.
 
@@ -96,9 +100,13 @@ tokens that do not follow the theme, or light mode puts a light-theme grey on a
 near-black panel at 3.6:1:
 
 ```
---text-on-inset  --text-muted-inset  --accent-on-inset
---accent-on-inset-soft  --accent-on-inset-line  --hairline-inset
+--text-on-inset  --text-secondary-inset  --text-muted-inset
+--accent-on-inset  --accent-on-inset-soft  --accent-on-inset-line  --hairline-inset
 ```
+
+This trap has now been hit three times in a row, in three different palettes.
+Before shipping anything drawn on an inset surface, check every text colour on
+it against the *light* theme, not just the dark one.
 
 ### Status semantics
 
@@ -108,13 +116,13 @@ state.
 | State | Colour | Form |
 |---|---|---|
 | Idle / queued | secondary text | Hairline pill, no fill |
-| Running | Amber | Tinted pill, amber label |
+| Running | Emerald | Tinted pill, accent label |
 | Complete / fresh | Emerald | Tinted pill, or a 7px dot |
-| Aging (21–30 days) | Amber | 7px dot with a soft halo |
+| Aging (21–30 days) | Warn | 7px dot with a soft halo |
 | Stale (30+ days) | Danger | 7px dot + a visible "Re-run" |
 | Failed | Danger | Tinted pill + reason text |
 | Skipped | secondary text | Struck-through label, no pill |
-| Role fit | Emerald / amber / grey | Labelled meter + percentage |
+| Role fit | Emerald / warn / grey | Labelled meter + percentage |
 
 ### Contrast
 
@@ -126,11 +134,11 @@ colour pairs with a label, glyph, or shape.
 
 ## 3. Typography
 
-Two faces. DM Sans carries everything; Geist Mono carries any value you would
+Two faces. Geist carries everything; Geist Mono carries any value you would
 compare across rows — durations, counts, IDs, tool names, log lines, eyebrows.
 
 ```css
---font-ui:   "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+--font-ui:   "Geist Variable", "Geist", system-ui, sans-serif;
 --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
 ```
 
@@ -144,18 +152,18 @@ Utility classes in `src/styles/base.css`.
 
 | Token | Size / line-height | Weight | Tracking |
 |---|---|---|---|
-| `t-display` | clamp(38–60) / 1.04 | 600 | -0.035em |
-| `t-h1` | 34 / 1.14 | 600 | -0.025em |
-| `t-h2` | clamp(24–30) / 1.18 | 600 | -0.025em |
-| `t-h3` | 18 / 1.35 | 600 | -0.012em |
+| `t-display` | clamp(38–60) / 1.05 | **400** | -0.01em |
+| `t-h1` | clamp(30–44) / 1.12 | **400** | -0.01em |
+| `t-h2` | clamp(26–36) / 1.12 | **400** | -0.005em |
+| `t-h3` | 20 / 1.4 | 500 | 0 |
 | `t-body-lg` | 17 / 1.6 | 400 | 0 |
-| `t-body` | 15 / 1.65 | 400 | 0 |
-| `t-body-sm` | 13.5 / 1.55 | 400 | 0 |
-| `t-caption` | 12 / 1.45 | 400 | 0 |
-| `t-mono-label` | 11 / 1.2 | 500 | 0.1em, uppercase |
-| `t-mono-data` | 12.5 / 1.4 | 400 | 0 |
+| `t-body` | 16 / 1.5 | 400 | 0 |
+| `t-body-sm` | 14 / 1.5 | 400 | 0 |
+| `t-caption` | 13 / 1.45 | 400 | 0 |
+| `t-mono-label` | 11 / 1.4 | 500 | 0.08em, uppercase |
+| `t-mono-data` | 13 / 1.45 | 400 | 0 |
 
-Weights 400/500/600 only. **Sentence case everywhere** except `t-mono-label`,
+Weights 400/500 only — 600 exists nowhere. **Sentence case everywhere** except `t-mono-label`,
 whose uppercase treatment is what distinguishes an eyebrow from a heading.
 
 `tabular-nums` is applied to both mono classes and anything with
@@ -169,14 +177,13 @@ whose uppercase treatment is what distinguishes an eyebrow from a heading.
 between steps. Card padding `24px`. Section rhythm `128px` on the landing page,
 `32px` inside the app.
 
-**Radius** — `--radius-sm: 8px`, `--radius: 12px`, `--radius-lg: 16px`,
-`--radius-xl: 24px`, `--radius-pill: 999px`. Cards and panels take `16px`;
-controls take `12px`.
+**Radius** — `--radius-sm: 6px`, `--radius: 8px`, `--radius-lg: 16px`,
+`--radius-xl: 20px`, `--radius-pill: 999px`. Cards and panels take `16px`;
+controls take `8px`. 16px is the dominant radius by a wide margin.
 
 **Elevation** — on a dark ground a shadow is nearly invisible, so lift comes
 from a lighter surface plus a hairline. `--shadow-float` exists only for layers
-that float over the page (drawer, dialog). The primary button carries a soft
-amber cast, which is a signal, not elevation.
+that float over the page (drawer, dialog).
 
 **Layout** — persistent left rail, 232px expanded / 64px collapsed, collapsing
 to a top bar under 900px and to glyphs under 560px. App content max 1200px,
@@ -189,9 +196,10 @@ landing max 1120px.
 --ease: cubic-bezier(0.2, 0, 0.13, 1);
 ```
 
-Animate `transform` and `opacity` only. Three orchestrated moments, and no
+Animate `transform` and `opacity` only. Four orchestrated moments, and no
 others: a new log entry arriving during a live run, the rotating verb in the
-landing hero, and the drawer sliding in. Every animation is wrapped in
+landing hero, the drawer sliding in, and the slow pulse of the lit nodes in the
+constellation backdrop. Every animation is wrapped in
 `@media (prefers-reduced-motion: no-preference)`; with motion off the hero
 shows the finished log rather than replaying it.
 
@@ -298,14 +306,22 @@ briefs, aging soon), `/research/new`, `/runs/:id`, `/companies`,
 
 Most visitors arrive from GitHub and decide in ten seconds whether to clone.
 
-1. **Hero** — a rotating verb in the headline (search / compare / read / skip),
-   beside a real extraction log replaying. The verb slot is sized to the longest
-   word so the line never reflows; the replay never renders an empty panel.
-2. **The loop** — the six pipeline stages as a numbered grid.
-3. **Three things that make it different** — legible, portable, private.
-4. **Setup** — three commands on an inset panel.
-5. **FAQ** — an accordion.
-6. **Closing call to action**, then footer.
+1. **Hero** — centred, over a constellation backdrop. A pill badge, a headline
+   with a rotating verb (search / compare / read / skip), then **an input as the
+   primary action** rather than a button: name a company and it carries straight
+   into `/research/new` via the query string. The verb slot holds hidden copies
+   of every word so the line can't reflow mid-cycle.
+2. **What a run looks like** — a 2×2 grid of activity cards: avatar, name,
+   domain in mono, state badge, and a four-metric row.
+3. **It runs the entire pipeline** — four large cards, each with a light heading
+   on the left and **its own real artifact preview on the right**: the extraction
+   log, competitor overlap scores, people with fit percentages, the brief. Every
+   preview renders from the same fixtures the app uses, so the page cannot drift
+   from what the product actually produces.
+4. **Three things nobody else does** — tall stat cards.
+5. **Setup** — three commands on an inset panel.
+6. **FAQ** — an accordion.
+7. **Closing call to action** over a flipped constellation, then a column footer.
 
 Show the claim working rather than describing it.
 
@@ -389,6 +405,19 @@ Steps merge by `key` via `AgentRunRecord.apply_step`.
 ---
 
 ## 12. Changelog
+
+**v3 — emerald, Geist, light headings.** Rebuilt against the reference design
+the product is art-directed toward, this time by reading its stylesheets and
+screenshotting it rather than working from a description. Three things the
+description had wrong: the accent is emerald `#10B981`, not amber; the face is
+Geist, not DM Sans; and headings are **weight 400 at 60px/36px**, not 600. The
+landing page was rebuilt from scratch around a centred hero whose call to action
+is an input, and a pipeline section where each step renders its own real output.
+
+What is deliberately *not* cloned: the reference's name, logo, testimonials,
+customer names, and marketing copy. Those are its identity, not its design
+language — reproducing them would be impersonation rather than art direction.
+
 
 **v2 — dark, amber.** The light coffee-lab palette was replaced wholesale after
 a design review against a reference product. Porcelain/Verdigris/Crema/Ash/Ember

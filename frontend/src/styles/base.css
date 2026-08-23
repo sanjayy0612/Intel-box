@@ -37,8 +37,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.5;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -96,39 +96,35 @@ hr {
 }
 
 /* -- Type scale ----------------------------------------------------------- */
+/* Headings sit at weight 400 with no negative tracking. That lightness is the
+   defining move of this design -- setting them at 600 makes it a different,
+   much heavier product. */
 
 .t-display {
-  font-size: clamp(38px, 6vw, 60px);
-  line-height: 1.04;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-size: clamp(38px, 5.6vw, 60px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .t-h1 {
-  font-size: 34px;
-  line-height: 1.14;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .t-h2 {
-  font-size: clamp(24px, 3vw, 30px);
-  line-height: 1.18;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 .t-h3 {
-  font-size: 18px;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-}
-
-.t-body {
-  font-size: 15px;
-  line-height: 1.65;
-  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
 }
 
 .t-body-lg {
@@ -137,33 +133,37 @@ hr {
   font-weight: 400;
 }
 
+.t-body {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
 .t-body-sm {
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
   font-weight: 400;
 }
 
 .t-caption {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.45;
   font-weight: 400;
 }
 
-/* Uppercase is what separates an eyebrow from a heading. The only place in the
-   system where case is not sentence case. */
 .t-mono-label {
   font-family: var(--font-mono);
   font-size: 11px;
-  line-height: 1.2;
+  line-height: 1.4;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .t-mono-data {
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.45;
   font-weight: 400;
 }
 
@@ -175,24 +175,24 @@ hr {
 }
 
 h1 {
-  font-size: 34px;
-  line-height: 1.14;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-size: 44px;
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 h2 {
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 h3 {
-  font-size: 18px;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: -0.012em;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 /* -- Utilities ------------------------------------------------------------ */

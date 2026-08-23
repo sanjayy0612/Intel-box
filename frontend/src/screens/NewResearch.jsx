@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { Button, ChoiceField, Notice, SectionHeader, TextField, ToggleField } from "../components/ui";
 import { useActiveRun } from "../app/RunContext";
@@ -18,9 +18,12 @@ const DEPTHS = [
 
 export default function NewResearch() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { startRun, error } = useActiveRun();
 
-  const [company, setCompany] = useState("");
+  // The landing hero's input is the product's front door: it hands the company
+  // over in the query string, and the form must arrive already filled in.
+  const [company, setCompany] = useState(() => searchParams.get("company") || "");
   const [category, setCategory] = useState("");
   const [depth, setDepth] = useState("standard");
   const [findPeople, setFindPeople] = useState(true);

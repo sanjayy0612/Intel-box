@@ -1,57 +1,53 @@
-/* IntelBox design tokens. The single source of truth for color, type, space,
+/* IntelBox design tokens. The single source of truth for colour, type, space,
    shape, and motion. Nothing outside this file defines a raw value.
-   See docs/design-system.md sections 2-4. */
+   See docs/design-system.md. */
 
 :root,
 [data-theme="dark"] {
-  /* -- Ground. Near-black, very slightly cool, so the amber reads warm
-        against it rather than muddy. ------------------------------------- */
+  /* -- Ground. Near-black, neutral. --------------------------------------- */
   --bg: #0a0a0a;
-  --surface: #121212;
-  --surface-raised: #191919;
-  --surface-sunken: #070707;
-  /* The agent's working panel, one step darker than the cards around it. */
-  --surface-inset: #060707;
+  --surface: #111111;
+  --surface-raised: #161616;
+  --surface-sunken: #0c0c0c;
+  --surface-inset: #0c0c0c;
 
-  --text: #fafafa;
+  --text: #ededed;
   --text-secondary: #a1a1a1;
-  --text-muted: #8a8a8a;
-  --text-on-accent: #0a0a0a;
+  --text-muted: #8f8f8f;
+  --text-on-accent: #04150f;
   --text-on-inset: #ededed;
-  /* The extraction log panel stays dark in both themes, so text and accents
-     drawn on it must not follow the theme -- a light-theme muted grey on a
-     near-black panel measures 3.6:1. */
-  --text-muted-inset: #8a8a8a;
-  --accent-on-inset: #f99c00;
-  --accent-on-inset-soft: rgba(249, 156, 0, 0.12);
-  --accent-on-inset-line: rgba(249, 156, 0, 0.32);
+  --text-secondary-inset: #a1a1a1;
+  --text-muted-inset: #8f8f8f;
 
-  --hairline: rgba(250, 250, 250, 0.08);
-  --hairline-strong: rgba(250, 250, 250, 0.14);
-  --hairline-inset: rgba(250, 250, 250, 0.07);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --hairline-inset: rgba(255, 255, 255, 0.07);
 
-  /* -- Accent. Amber is the product's one loud colour: it marks the agent
-        working and the single next action on a screen. ------------------- */
-  --accent: #f99c00;
-  --accent-hover: #ffb01f;
-  --accent-soft: rgba(249, 156, 0, 0.12);
-  --accent-line: rgba(249, 156, 0, 0.32);
+  /* -- Signal. One green: the agent is working, or this is the next action. */
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-strong: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.08);
+  --accent-line: rgba(16, 185, 129, 0.35);
+  --accent-on-inset: #10b981;
+  --accent-on-inset-soft: rgba(16, 185, 129, 0.08);
+  --accent-on-inset-line: rgba(16, 185, 129, 0.35);
 
   --success: #10b981;
-  --success-soft: rgba(16, 185, 129, 0.12);
+  --success-soft: rgba(16, 185, 129, 0.08);
+  --warn: #f5a524;
+  --warn-soft: rgba(245, 165, 36, 0.1);
   --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
-  /* Danger is light on dark and dark on light, so its label flips too. */
-  --text-on-danger: #0a0a0a;
+  --danger-soft: rgba(248, 113, 113, 0.1);
+  --text-on-danger: #180605;
 
-  --focus-ring: 0 0 0 3px rgba(249, 156, 0, 0.4);
+  --focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.35);
 
-  /* -- Type. Two faces: DM Sans carries everything, Geist Mono carries any
-        value you would compare across rows. ------------------------------ */
-  --font-ui: "DM Sans Variable", "DM Sans", system-ui, -apple-system, sans-serif;
+  /* -- Type. Geist for everything, Geist Mono for values you compare. ------ */
+  --font-ui: "Geist Variable", "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", monospace;
 
-  /* -- Space. 4px base. ------------------------------------------------- */
+  /* -- Space -------------------------------------------------------------- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -63,68 +59,64 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  /* -- Shape. Softer than a terminal, harder than a consumer app. ------- */
-  --radius-sm: 8px;
-  --radius: 12px;
+  /* -- Shape. 16px is the dominant radius; 8px for controls. -------------- */
+  --radius-sm: 6px;
+  --radius: 8px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-xl: 20px;
   --radius-pill: 999px;
 
-  /* -- Elevation. On a dark ground a shadow is nearly invisible, so lift
-        comes from a lighter surface plus a hairline. A real shadow is kept
-        only for layers that float over the page. ------------------------- */
-  --shadow-float: 0 16px 48px rgba(0, 0, 0, 0.64), 0 2px 8px rgba(0, 0, 0, 0.48);
-  --glow-accent: 0 0 0 1px var(--accent-line), 0 8px 32px rgba(249, 156, 0, 0.16);
+  --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.5);
 
-  /* -- Motion ----------------------------------------------------------- */
+  /* -- Motion ------------------------------------------------------------- */
   --dur-fast: 120ms;
   --dur-base: 200ms;
-  --dur-slow: 320ms;
+  --dur-slow: 340ms;
   --ease: cubic-bezier(0.2, 0, 0.13, 1);
 
-  /* -- Layout ----------------------------------------------------------- */
+  /* -- Layout ------------------------------------------------------------- */
   --rail-width: 232px;
   --rail-width-collapsed: 64px;
   --content-max: 1200px;
-  --page-max: 1120px;
+  --page-max: 1200px;
   --page-gutter: var(--space-8);
 
   color-scheme: dark;
 }
 
-/* Light theme. The same system with the ground inverted -- amber darkens so it
-   still clears 4.5:1 on white, and text on an amber fill flips to near-black. */
+/* Light theme. The ground inverts; the green darkens so it still clears 4.5:1
+   on white, and a green fill takes a white label instead of a near-black one. */
 [data-theme="light"] {
-  --bg: #fbfbfa;
-  --surface: #ffffff;
+  --bg: #ffffff;
+  --surface: #fafafa;
   --surface-raised: #ffffff;
-  --surface-sunken: #f2f2f0;
+  --surface-sunken: #f4f4f4;
   --surface-inset: #0a0a0a;
 
-  --text: #0f0f0f;
-  --text-secondary: #575757;
-  --text-muted: #6b6b6b;
+  --text: #0a0a0a;
+  --text-secondary: #525252;
+  --text-muted: #616161;
   --text-on-accent: #ffffff;
-  --text-on-inset: #ededed;
 
   --hairline: rgba(10, 10, 10, 0.1);
   --hairline-strong: rgba(10, 10, 10, 0.16);
-  --hairline-inset: rgba(250, 250, 250, 0.07);
 
-  --accent: #8a4d00;
-  --accent-hover: #703e00;
-  --accent-soft: rgba(138, 77, 0, 0.09);
-  --accent-line: rgba(138, 77, 0, 0.28);
+  --accent: #036a4c;
+  --accent-hover: #02543d;
+  --accent-strong: #02543d;
+  --accent-soft: rgba(3, 106, 76, 0.08);
+  --accent-line: rgba(3, 106, 76, 0.3);
 
-  --success: #047857;
-  --success-soft: rgba(4, 120, 87, 0.1);
+  --success: #036a4c;
+  --success-soft: rgba(3, 106, 76, 0.08);
+  --warn: #8a5a00;
+  --warn-soft: rgba(138, 90, 0, 0.1);
   --danger: #b3261e;
-  --danger-soft: rgba(179, 38, 30, 0.09);
+  --danger-soft: rgba(179, 38, 30, 0.08);
   --text-on-danger: #ffffff;
 
-  --focus-ring: 0 0 0 3px rgba(138, 77, 0, 0.32);
-  --shadow-float: 0 16px 40px rgba(10, 10, 10, 0.14), 0 2px 8px rgba(10, 10, 10, 0.08);
-  --glow-accent: 0 0 0 1px var(--accent-line), 0 8px 24px rgba(138, 77, 0, 0.12);
+  --focus-ring: 0 0 0 3px rgba(3, 106, 76, 0.32);
+  --shadow-float: 0 24px 56px rgba(10, 10, 10, 0.16), 0 2px 8px rgba(10, 10, 10, 0.08);
 
   color-scheme: light;
 }

@@ -1,0 +1,52 @@
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  /* Fades out before it reaches the text it sits behind. */
+  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 92%);
+}
+
+.flip {
+  transform: scaleY(-1);
+}
+
+.thread {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 1;
+}
+
+.node {
+  fill: rgba(255, 255, 255, 0.16);
+}
+
+.nodeLit {
+  fill: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nodeLit {
+    animation: pulse 5.5s var(--ease) infinite;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Behind body text on a narrow screen it stops being atmosphere and starts
+   being noise. */
+@media (max-width: 700px) {
+  .field {
+    display: none;
+  }
+}
