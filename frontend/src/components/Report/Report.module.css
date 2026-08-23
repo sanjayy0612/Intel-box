@@ -1,9 +1,9 @@
-/* The only place in the app that gets --font-read.
-   Source Serif must not leak into headings, cards, marketing copy, or panel
-   chrome -- one exception, strictly enforced. Section 3. */
+/* The rendered brief. Long-form prose gets a wider measure, a taller line, and
+   a slightly larger size than app chrome -- the document is meant to be read at
+   length rather than scanned. */
 
 .report {
-  font-family: var(--font-read);
+  font-family: var(--font-ui);
   font-size: 17px;
   line-height: 1.7;
   color: var(--text);
@@ -14,12 +14,11 @@
   margin-top: var(--space-6);
 }
 
-/* Source Serif may use 600 for headings inside the report, since this is a
-   document rather than chrome. */
+/* Headings inside the report track the document, not the app's heading scale. */
 .report h1,
 .report h2,
 .report h3 {
-  font-family: var(--font-read);
+  font-family: var(--font-ui);
   font-weight: 600;
   letter-spacing: 0;
 }

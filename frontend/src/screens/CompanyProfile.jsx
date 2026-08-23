@@ -1,5 +1,5 @@
 /** /companies/:slug -- the persisted brief as a readable document.
- *  This is where Source Serif earns its place. */
+ *  The brief gets document typography rather than app chrome. */
 
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
@@ -9,6 +9,7 @@ import {
   Button,
   Drawer,
   EmptyState,
+  FitScore,
   FreshnessDot,
   SectionHeader,
   Tabs,
@@ -85,8 +86,11 @@ export default function CompanyProfile() {
                   className={styles.personButton}
                   onClick={() => setPerson(entry)}
                 >
-                  <span className="t-body">{entry.name}</span>
-                  <span className={`${styles.muted} t-body-sm`}>{entry.title}</span>
+                  <span className={styles.personText}>
+                    <span className="t-body">{entry.name}</span>
+                    <span className={`${styles.muted} t-body-sm`}>{entry.title}</span>
+                  </span>
+                  <FitScore score={entry.relevance} />
                 </button>
               </li>
             ))}
@@ -116,9 +120,9 @@ export default function CompanyProfile() {
             <dd className="t-body">{person.title}</dd>
             <dt className="t-mono-label">Seniority</dt>
             <dd className="t-body">{person.seniority}</dd>
-            <dt className="t-mono-label">Relevance</dt>
-            <dd className="t-mono-data" data-numeric>
-              {person.relevance.toFixed(2)}
+            <dt className="t-mono-label">Role fit</dt>
+            <dd>
+              <FitScore score={person.relevance} />
             </dd>
             <dt className="t-mono-label">Why they surfaced</dt>
             <dd className="t-body-sm">{person.snippet}</dd>

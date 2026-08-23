@@ -21,18 +21,33 @@
 
 .personButton {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
   width: 100%;
   text-align: left;
-  padding: var(--space-1) var(--space-2);
-  margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1);
+  padding: var(--space-3);
+  margin: 0 calc(var(--space-3) * -1);
   border-radius: var(--radius);
 }
 
+.personText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .personButton {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}
+
 .personButton:hover {
-  background: var(--surface-sunken);
+  background: var(--surface-raised);
 }
 
 .detail {

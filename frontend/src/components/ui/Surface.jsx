@@ -42,6 +42,20 @@ export function EmptyState({ title, body, action }) {
   );
 }
 
+/** A single number worth glancing at, with the label above it and a line of
+ *  context below. Never more than one accented tile in a row. */
+export function StatTile({ label, value, hint, accent = false }) {
+  return (
+    <div className={`${styles.stat} ${accent ? styles.statAccent : ""}`}>
+      <span className={`${styles.statLabel} t-mono-label`}>{label}</span>
+      <span className={styles.statValue} data-numeric>
+        {value}
+      </span>
+      {hint && <span className={`${styles.statHint} t-body-sm`}>{hint}</span>}
+    </div>
+  );
+}
+
 export function Notice({ tone = "neutral", children }) {
   return (
     <p

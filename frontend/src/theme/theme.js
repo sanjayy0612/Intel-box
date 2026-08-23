@@ -6,6 +6,10 @@ import { useCallback, useEffect, useState } from "react";
 
 const STORAGE_KEY = "intelbox.theme";
 const PREFERENCES = ["system", "light", "dark"];
+/** IntelBox is a dark-first product: the palette is designed on near-black and
+ *  the light theme is the variant. Someone who has never touched the toggle
+ *  gets the design as drawn, not whatever their OS happens to prefer. */
+const DEFAULT_PREFERENCE = "dark";
 
 const darkQuery = () =>
   typeof window === "undefined" ? null : window.matchMedia("(prefers-color-scheme: dark)");
@@ -14,9 +18,9 @@ const darkQuery = () =>
 export function getPreference() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return PREFERENCES.includes(stored) ? stored : "system";
+    return PREFERENCES.includes(stored) ? stored : DEFAULT_PREFERENCE;
   } catch {
-    return "system";
+    return DEFAULT_PREFERENCE;
   }
 }
 

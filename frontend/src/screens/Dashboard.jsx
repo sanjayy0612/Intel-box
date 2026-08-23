@@ -4,7 +4,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-import { Button, Card, EmptyState, FreshnessDot, SectionHeader, StatusPill } from "../components/ui";
+import {
+  Button,
+  Card,
+  EmptyState,
+  FreshnessDot,
+  SectionHeader,
+  StatTile,
+  StatusPill,
+} from "../components/ui";
 import { useActiveRun } from "../app/RunContext";
 import { companies, followUpsDue, recentRuns } from "../fixtures/library";
 import { freshnessState, relativeAge } from "../utils/time";
@@ -17,6 +25,10 @@ export default function Dashboard() {
   const expiring = companies.filter((company) =>
     ["aging", "stale"].includes(freshnessState(company.lastResearched))
   );
+  const stale = companies.filter(
+    (company) => freshnessState(company.lastResearched) === "stale"
+  );
+  const peopleFound = companies.reduce((total, company) => total + company.peopleFound, 0);
 
   return (
     <>
@@ -29,6 +41,26 @@ export default function Dashboard() {
           </Button>
         }
       />
+
+      <div className={styles.stats}>
+        <StatTile
+          label="Companies"
+          value={companies.length}
+          hint={stale.length ? `${stale.length} past the 30-day cache` : "All within cache"}
+        />
+        <StatTile label="People found" value={peopleFound} hint="Across every brief" />
+        <StatTile
+          label="Follow-ups due"
+          value={followUpsDue.length}
+          hint={followUpsDue.length ? "Waiting on you" : "Nothing waiting"}
+          accent={followUpsDue.length > 0}
+        />
+        <StatTile
+          label="Aging soon"
+          value={expiring.length}
+          hint="Profiles at 21 days or older"
+        />
+      </div>
 
       <div className={styles.grid}>
         <Card title="In flight">

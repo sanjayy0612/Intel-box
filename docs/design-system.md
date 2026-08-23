@@ -1,566 +1,335 @@
 # IntelBox design system
 
-Handoff document. Reference it when implementing frontend work — e.g. "implement
-the run detail screen per `docs/design-system.md`".
+Reference this when implementing frontend work — e.g. "implement the run detail
+screen per `docs/design-system.md`".
 
-Every color and type decision in the app should derive from this document. If
+Every colour and type decision in the app derives from this document. If
 something isn't specified here, it isn't in the system yet — add it here first,
 then build it.
 
-> **Amendments.** Section 12 lists every change made to the original handoff
-> during implementation, with the measurement that forced each one. Five of the
-> original color values failed the contrast floor in section 9; those values are
-> corrected in place below, and section 12 records what they were.
+> **This is v2.** The first version was a light "specialty coffee lab" palette
+> (Porcelain / Verdigris / Crema, Schibsted Grotesk + Source Serif). It was
+> replaced wholesale with the dark, amber-accented system below. Section 12
+> records what changed and why.
 
 ---
 
 ## 1. Design thesis
 
-IntelBox is a self-hosted market intelligence agent for sales, BD, and research
-work. Its one real differentiator is that **the agent decides which research
-tools it needs** instead of running a fixed pipeline. Everything in the design
-should serve that claim.
+IntelBox is a self-hosted market intelligence agent. Its one real
+differentiator is that **the agent decides which research tools it needs**
+instead of running a fixed pipeline. Everything in the design serves that claim.
 
-The visual direction is a **specialty coffee lab**: a cupping score sheet
-crossed with a research terminal. Warm, precise, instrument-like. Light,
-disciplined chrome with one dark inset panel where the work happens — espresso
-in a white cup.
+The visual direction is an **instrument panel running at night**: near-black
+ground, one amber signal, generous space, and values set in mono wherever you
+would compare them across rows. Dark is the default, not a theme option —
+this is a tool people leave open while the agent works, and the interface
+should recede until something needs them.
 
 **The single job of the interface:** make the agent's reasoning legible, then
 get out of the way of the report.
 
 ### Anti-defaults — do not build these
 
-Machine-generated design converges on a few recognisable looks. Avoid all three:
+1. Purple/indigo gradient SaaS. No gradient fills except the single radial wash
+   behind the closing call to action.
+2. Glassmorphism, frosted panels, or blur as a hierarchy device.
+3. An icon per feature. The app has no icon language; the rail uses mono glyphs
+   and nothing else does.
 
-1. Cream background (`#F4F1EA`-ish) + high-contrast serif display + terracotta
-   accent.
-2. Near-black background + one acid-green or vermilion accent.
-3. Broadsheet layout — hairline rules everywhere, zero border-radius, dense
-   newspaper columns.
-
-The palette below is warm *and* avoids (1) by making the accent green and
-rationing the warm gold to a single semantic role. Hold that line.
-
-Also avoid: pillowy 16px+ radii, drop shadows for hierarchy, gradient fills,
-icon-per-feature grids, animated counters, and decorative numbered markers.
+Also avoid: drop shadows for hierarchy on a dark ground (they're invisible —
+use a lighter surface), animated counters, decorative numbered markers, and
+more than one accented element per region.
 
 ---
 
-## 2. Color
+## 2. Colour
 
-Six tokens. Nothing outside this list ships.
+### Ground
 
-| Token | Hex | Role |
+Near-black, faintly cool, so amber reads warm against it rather than muddy.
+
+| Token | Dark | Light | Role |
+|---|---|---|---|
+| `--bg` | `#0A0A0A` | `#FBFBFA` | Page |
+| `--surface` | `#121212` | `#FFFFFF` | Cards, panels, tables |
+| `--surface-raised` | `#191919` | `#FFFFFF` | Hover, inputs, the layer above a card |
+| `--surface-sunken` | `#070707` | `#F2F2F0` | Rail, table headers |
+| `--surface-inset` | `#060707` | `#0A0A0A` | The extraction log. **Dark in both themes.** |
+
+### Text
+
+| Token | Dark | Light |
 |---|---|---|
-| Roast | `#191512` | Primary text; the extraction log panel background |
-| Porcelain | `#F4F2ED` | App background |
-| Cup | `#FFFFFF` | Cards, panels, input surfaces |
-| Verdigris | `#2F5D50` | Primary accent — primary buttons, links, active nav, fresh state |
-| Crema | `#E0A64B` | Active or expiring — running steps, aging cache. Rationed. |
-| Ash | `#8C8579` | Muted text, hairlines, disabled |
-| Ember | `#A63D33` | Failure, stale cache, destructive |
+| `--text` | `#FAFAFA` | `#0F0F0F` |
+| `--text-secondary` | `#A1A1A1` | `#575757` |
+| `--text-muted` | `#8A8A8A` | `#6B6B6B` |
+| `--text-on-accent` | `#0A0A0A` | `#FFFFFF` |
 
-Verdigris is coffee-leaf green and patina on an espresso machine — warm-adjacent
-without being terracotta. Crema is the only warm gold in the system.
+`--text-on-accent` is theme-dependent and the two values are opposites. In dark
+mode the amber fill is light and takes a near-black label; in light mode the
+amber darkens and takes white. **Never hardcode a label colour on an accent
+surface.**
 
-### Crema has one meaning
+### Signal
 
-Crema means **something is happening, or is about to need you**. It appears on:
+Amber is the product's one loud colour. It marks two things and nothing else:
+**the agent is working**, and **this is the single next action on the screen**.
 
-- the currently running tool call in the extraction log
-- a cache entry aging toward its 30-day expiry
-- a follow-up coming due
+| Token | Dark | Light | Role |
+|---|---|---|---|
+| `--accent` | `#F99C00` | `#8A4D00` | Primary action, active nav, running state, eyebrows |
+| `--accent-hover` | `#FFB01F` | `#703E00` | |
+| `--accent-soft` | 12% amber | 9% amber | Tinted background behind an accent label |
+| `--accent-line` | 32% amber | 28% amber | Border on an accented surface |
+| `--success` | `#10B981` | `#047857` | Complete, fresh, strong fit |
+| `--danger` | `#F87171` | `#B3261E` | Failure, stale, destructive |
 
-It does not appear as decoration, on hover states, in the logo, or in a fourth
-context. If you find it somewhere that isn't one of those three, that context is
-wrong.
+If you find amber in a third context, that context is wrong. Within a
+sanctioned one a list may legitimately show several — the company library marks
+every aging entry, because marking one would make the column useless.
 
-Within a sanctioned context, a list may legitimately show several at once — the
-company library's freshness column marks every aging entry, because marking only
-one would make the column useless. The rule bans a second *context* in a
-viewport, not a second row of the same one.
+### The inset panel keeps its own tokens
+
+The extraction log is dark in **both** themes. Anything drawn on it must use
+tokens that do not follow the theme, or light mode puts a light-theme grey on a
+near-black panel at 3.6:1:
+
+```
+--text-on-inset  --text-muted-inset  --accent-on-inset
+--accent-on-inset-soft  --accent-on-inset-line  --hairline-inset
+```
 
 ### Status semantics
 
-Every state indicator draws from this mapping — do not invent new colors for new
-states.
+Every state indicator draws from this mapping. Do not invent a colour for a new
+state.
 
-| State | Color | Form |
+| State | Colour | Form |
 |---|---|---|
-| Idle / queued | Ash | Hairline pill, no fill |
-| Running | Crema | Filled pill, mono label |
-| Complete / fresh | Verdigris | 6px dot, or filled pill |
-| Aging (cache 21–30 days) | Crema | 6px dot |
-| Stale (cache 30+ days) | Ember | 6px dot + "Re-run" action |
-| Failed | Ember | Filled pill + reason text |
-| Skipped | Ash | Struck-through mono label |
+| Idle / queued | secondary text | Hairline pill, no fill |
+| Running | Amber | Tinted pill, amber label |
+| Complete / fresh | Emerald | Tinted pill, or a 7px dot |
+| Aging (21–30 days) | Amber | 7px dot with a soft halo |
+| Stale (30+ days) | Danger | 7px dot + a visible "Re-run" |
+| Failed | Danger | Tinted pill + reason text |
+| Skipped | secondary text | Struck-through label, no pill |
+| Role fit | Emerald / amber / grey | Labelled meter + percentage |
 
-### CSS custom properties
+### Contrast
 
-```css
-:root {
-  --roast:      #191512;
-  --porcelain:  #F4F2ED;
-  --cup:        #FFFFFF;
-  --verdigris:  #2F5D50;
-  --crema:      #E0A64B;
-  --ash:        #8C8579;
-  --ember:      #A63D33;
-
-  --bg:              var(--porcelain);
-  --surface:         var(--cup);
-  --surface-sunken:  #EDEAE4;
-  --surface-inset:   var(--roast);
-
-  --text:            var(--roast);
-  --text-secondary:  #5C564E;
-  --text-muted:      #6E685D;   /* darkened Ash; see §12.1 */
-  --text-on-inset:   #EDE9E1;
-  --text-on-accent:  #FFFFFF;
-  --text-on-ember:   #FFFFFF;   /* §12.4 */
-
-  --hairline:         rgba(25, 21, 18, 0.10);
-  --hairline-strong:  rgba(25, 21, 18, 0.18);
-  --hairline-inset:   #2E2823;
-
-  --accent:        var(--verdigris);
-  --accent-hover:  #264C41;
-  --ember-on-inset: #D9695C;    /* §12.3 */
-
-  --focus-ring: 0 0 0 3px rgba(47, 93, 80, 0.18);
-}
-```
-
-`--ash` remains the palette token for dots, hairlines, and text on the Roast
-inset panel, where it measures 5.0:1. It is not used for muted text on light
-surfaces — see §12.1.
-
-### Dark mode
-
-Ship it — this is a tool people keep open during focused work. Dark mode
-inverts the chrome but **not** the extraction log, which is already Roast and
-stays put. That's the point: in light mode the log is a dark inset; in dark mode
-it's flush with its surroundings and the surrounding chrome recedes.
-
-```css
-[data-theme="dark"] {
-  --bg:              #14110F;
-  --surface:         #1E1A17;
-  --surface-sunken:  #100E0C;
-  --surface-inset:   #100E0C;
-
-  --text:            #EDE9E1;
-  --text-secondary:  #B5AEA3;
-  --text-muted:      #928B7F;   /* §12.2 */
-
-  --hairline:         rgba(237, 233, 225, 0.10);
-  --hairline-strong:  rgba(237, 233, 225, 0.18);
-
-  --accent:         #529B84;    /* §12.2 */
-  --accent-hover:   #62AB94;
-  --text-on-accent: #12100E;    /* §12.2 — dark label on a light fill */
-
-  --focus-ring: 0 0 0 3px rgba(82, 155, 132, 0.32);
-}
-```
-
-Verdigris lightens in dark mode to hold contrast against the dark surface.
-Crema and Ember stay as-is — they read correctly on both.
-
-**`--text-on-accent` is theme-dependent.** In light mode a Verdigris fill takes
-a white label; in dark mode the accent is light enough to need a dark one. Never
-hardcode `#FFFFFF` on an accent surface. Ember is dark in both themes, so it has
-its own always-white `--text-on-ember`.
-
-### Contrast requirements
-
-- Body text on any surface: 4.5:1 minimum.
-- Mono metadata labels: 4.5:1. Raw Ash does not clear this on Cup (3.7:1) or
-  Porcelain (3.3:1), which is why `--text-muted` is a darkened Ash rather than
-  Ash itself.
-- Verdigris on Cup passes for text and for large UI. White on Verdigris passes.
-- Never encode information by color alone. Every status color pairs with a
-  label, glyph, or shape (see the status table — each row has a distinct form).
-
-Verified with axe-core across all ten routes in both themes; see §12.6.
+4.5:1 minimum for all text, in both themes, verified with axe-core across all
+ten routes. No information is ever carried by colour alone — every status
+colour pairs with a label, glyph, or shape.
 
 ---
 
 ## 3. Typography
 
-Three faces, three jobs. All available on Google Fonts.
-
-| Role | Face | Weights | Used for |
-|---|---|---|---|
-| UI / display | Schibsted Grotesk | 400, 500 | Headings, buttons, nav, body chrome |
-| Data / label | IBM Plex Mono | 400, 500 | Eyebrows, timestamps, tool names, metrics, log entries, IDs |
-| Reading | Source Serif 4 | 400, 600 | The intelligence brief body — nowhere else |
-
-**Bundle the fonts, don't fetch them.** They are installed as `@fontsource`
-packages and imported in `src/main.jsx`. IntelBox is self-hosted with no
-telemetry and must work air-gapped; a CDN request on every page load contradicts
-the product's own argument.
-
-### Why three
-
-The mono isn't decorative. Cupping score sheets and agent tool-logs are both
-genuinely tabular records of timed observations — mono is the correct face for
-run IDs, durations, tool names, and result counts, and it does the work a
-"technical" accent color would otherwise be asked to do.
-
-Source Serif appears **only** inside the rendered report body. The brief is
-long-form prose meant to be read at length; serif is functional there. It must
-not leak into headings, cards, marketing copy, or the playbook panel's chrome.
-One exception, strictly enforced — it lives in `Report.module.css` and nowhere
-else.
+Two faces. DM Sans carries everything; Geist Mono carries any value you would
+compare across rows — durations, counts, IDs, tool names, log lines, eyebrows.
 
 ```css
-:root {
-  --font-ui:    "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, sans-serif;
-  --font-mono:  "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
-  --font-read:  "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
-}
+--font-ui:   "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+--font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
 ```
+
+**Bundle the fonts, don't fetch them.** Installed as `@fontsource` packages and
+imported in `src/main.jsx`. IntelBox is self-hosted with no telemetry and must
+work air-gapped; a CDN request on every page load contradicts its own pitch.
 
 ### Scale
 
-| Token | Size / line-height | Weight | Tracking | Use |
-|---|---|---|---|---|
-| `display` | 40 / 1.05 | 500 | -0.02em | Landing hero only |
-| `h1` | 30 / 1.15 | 500 | -0.015em | Page title |
-| `h2` | 22 / 1.25 | 500 | -0.01em | Section, company name |
-| `h3` | 17 / 1.35 | 500 | 0 | Card title, panel header |
-| `body` | 15 / 1.6 | 400 | 0 | Default |
-| `body-sm` | 13.5 / 1.55 | 400 | 0 | Secondary, table cells |
-| `caption` | 12 / 1.4 | 400 | 0 | Helper text, hints |
-| `mono-label` | 11 / 1.2 | 500 | 0.08em | Eyebrows, uppercase |
-| `mono-data` | 12.5 / 1.4 | 400 | 0 | Log lines, durations, IDs |
-| `read` | 17 / 1.7 | 400 | 0 | Report body (Source Serif) |
+Utility classes in `src/styles/base.css`.
 
-Available as utility classes — `.t-h1`, `.t-body-sm`, `.t-mono-label` — in
-`src/styles/base.css`.
+| Token | Size / line-height | Weight | Tracking |
+|---|---|---|---|
+| `t-display` | clamp(38–60) / 1.04 | 600 | -0.035em |
+| `t-h1` | 34 / 1.14 | 600 | -0.025em |
+| `t-h2` | clamp(24–30) / 1.18 | 600 | -0.025em |
+| `t-h3` | 18 / 1.35 | 600 | -0.012em |
+| `t-body-lg` | 17 / 1.6 | 400 | 0 |
+| `t-body` | 15 / 1.65 | 400 | 0 |
+| `t-body-sm` | 13.5 / 1.55 | 400 | 0 |
+| `t-caption` | 12 / 1.45 | 400 | 0 |
+| `t-mono-label` | 11 / 1.2 | 500 | 0.1em, uppercase |
+| `t-mono-data` | 12.5 / 1.4 | 400 | 0 |
 
-Two UI weights only: 400 and 500. No 600, no 700 — heavier weights make a
-warm-neutral palette look cheap. Source Serif may use 600 for headings *inside*
-the report, since that's a document, not chrome.
+Weights 400/500/600 only. **Sentence case everywhere** except `t-mono-label`,
+whose uppercase treatment is what distinguishes an eyebrow from a heading.
 
-**Sentence case everywhere.** Never Title Case, never all-caps — except
-`mono-label`, whose uppercase treatment is what distinguishes an eyebrow from a
-heading.
-
-Optical detail: `tabular-nums` is applied to `.t-mono-label`, `.t-mono-data`, and
-anything carrying `[data-numeric]`, so durations and counts don't jitter as they
-update during a live run.
+`tabular-nums` is applied to both mono classes and anything with
+`[data-numeric]`, so values don't jitter as they update during a live run.
 
 ---
 
-## 4. Space, shape, surface
+## 4. Space, shape, motion
 
-**Spacing** — 4px base. Scale: `4, 8, 12, 16, 24, 32, 48, 64, 96`. Nothing
-between steps.
+**Spacing** — 4px base: `4, 8, 12, 16, 24, 32, 48, 64, 96, 128`. Nothing
+between steps. Card padding `24px`. Section rhythm `128px` on the landing page,
+`32px` inside the app.
 
-- Card padding: `20px 24px`
-- Section rhythm: `32px` between sections, `48px` above a new page region
-- Form field gap: `16px`
-- Table row height: `48px`; dense variant `40px`
-- Page gutter: `32px` desktop, `20px` tablet, `16px` mobile
+**Radius** — `--radius-sm: 8px`, `--radius: 12px`, `--radius-lg: 16px`,
+`--radius-xl: 24px`, `--radius-pill: 999px`. Cards and panels take `16px`;
+controls take `12px`.
 
-**Radius** — `--radius-sm: 4px`, `--radius: 6px`, `--radius-pill: 999px`.
-6px is the default for cards, inputs, buttons, and panels. It reads as precise
-tooling rather than consumer-app softness. Nothing gets 12px or above. Pills are
-for status indicators only.
+**Elevation** — on a dark ground a shadow is nearly invisible, so lift comes
+from a lighter surface plus a hairline. `--shadow-float` exists only for layers
+that float over the page (drawer, dialog). The primary button carries a soft
+amber cast, which is a signal, not elevation.
 
-**Borders** — `1px solid var(--hairline)`. Hierarchy comes from hairlines and
-spacing, never from shadows.
-
-**Elevation** — one shadow in the system, and only for genuinely floating layers
-(dropdowns, drawers, dialogs):
-
-```css
---shadow-float: 0 8px 24px rgba(25, 21, 18, 0.10),
-                0 2px 6px rgba(25, 21, 18, 0.06);
-```
-
-Cards, panels, and tables get no shadow. If two floating layers are open at
-once, the second should have been a drawer or a dialog.
-
-**Layout** — persistent left rail, 220px expanded / 56px collapsed. Content max
-width 1200px. Primary content split is 8/4 (report + side panels) on the run and
-profile screens; single column elsewhere. Rail collapses to a top bar under
-900px, and to glyph-only under 560px.
+**Layout** — persistent left rail, 232px expanded / 64px collapsed, collapsing
+to a top bar under 900px and to glyphs under 560px. App content max 1200px,
+landing max 1120px.
 
 **Motion**
 
 ```css
---dur-fast: 120ms;  --dur-base: 180ms;  --dur-slow: 280ms;
+--dur-fast: 120ms;  --dur-base: 200ms;  --dur-slow: 320ms;
 --ease: cubic-bezier(0.2, 0, 0.13, 1);
 ```
 
-Animate `transform` and `opacity` only. The one orchestrated moment in the app
-is a new log entry arriving during a live run: fade + 4px upward translate over
-`--dur-base`. Nothing else animates on arrival. No page transitions, no
-staggered card reveals, no animated counters.
-
-Wrap every animation in `@media (prefers-reduced-motion: no-preference)`. The
-app must be fully usable and legible with motion off — a live run with reduced
-motion simply appends entries with no transition, and the landing hero shows the
-finished log rather than replaying it.
+Animate `transform` and `opacity` only. Three orchestrated moments, and no
+others: a new log entry arriving during a live run, the rotating verb in the
+landing hero, and the drawer sliding in. Every animation is wrapped in
+`@media (prefers-reduced-motion: no-preference)`; with motion off the hero
+shows the finished log rather than replaying it.
 
 ---
 
 ## 5. Components
 
-Implemented in `src/components/ui/`, exported from its `index.js`. Build screens
-from these; a screen that needs a new primitive needs an entry in this section
-first.
+`src/components/ui/`, exported from its `index.js`. A screen that needs a new
+primitive needs an entry in this section first.
 
-### Buttons
+**Button** — 40px, radius 12, 14.5px/600. `primary` (amber fill, one per view),
+`secondary`, `ghost`, `destructive`. Sizes `small` (32) and `large` (48).
+Avoid disabled buttons; where one must be disabled it carries `disabledReason`,
+surfaced on hover and focus. Never a spinner inside a button — run state belongs
+in the extraction log.
 
-Height 36px, `padding: 0 16px`, radius 6px, `font-ui` 14px/500.
+**Fields** — `TextField` (44px, radius 12), `ChoiceField` (radio set, selected
+option takes an amber tint), `ToggleField`. Every scope control carries a helper
+line stating the consequence in plain language. Placeholders show a real valid
+example — `Zepto`, `quick commerce` — never "e.g. …".
 
-- **Primary** — Verdigris fill, `--text-on-accent` label. **One per view, maximum.**
-- **Secondary** — transparent, `1px solid var(--hairline-strong)`, hover fills
-  `--surface-sunken`.
-- **Ghost** — transparent, no border, hover fills `--surface-sunken`. For
-  table-row and toolbar actions.
-- **Destructive** — Ember label on secondary chassis; fill only on the
-  confirmation step inside a dialog.
+**Table** — hairline rows, no zebra, sticky mono header on `--surface-sunken`,
+56px rows, right-aligned numerics. The whole row is the click target via a real
+link with a stretched `::after`, so it keeps keyboard focus and an accessible
+name. Below 700px rows become stacked blocks; empty cells drop out rather than
+stacking as a bare label.
 
-Avoid disabled buttons. Keep them enabled and explain on use — a disabled
-control is low-contrast and offers no tooltip on touch. Where you must disable,
-pass `disabledReason`, which surfaces on hover and focus.
+**StatusPill / FreshnessDot** — per the status table in §2. Never more than one
+pill per row or card region.
 
-Never a spinner inside a button. Run state belongs in the extraction log, which
-is the one place the app reports progress.
+**FitScore** — role relevance as a labelled meter: band name, percentage, and a
+bar. Rendered in bands (strong / likely / weak) rather than two decimals,
+because the underlying score is a model's estimate and decimals imply precision
+it doesn't have. `role_relevance_score` has existed on every `DecisionMaker`
+since the first version and nothing surfaced it until now.
 
-### Inputs
+**StatTile** — one number worth glancing at, label above, context below. At most
+one accented tile per row.
 
-Height 38px, `--surface` background, `1px solid var(--hairline-strong)`, radius
-6px, 15px `font-ui`. Focus: `box-shadow: var(--focus-ring)` plus border to
-Verdigris. Label above at `body-sm`/500; helper text below at
-`caption`/`--text-muted`.
+**Tabs** — 2px amber underline on the active tab, count badges in mono. Roving
+`tabindex` with arrow, Home, and End.
 
-Placeholders show a **real valid example** — `Zepto`, `quick commerce` — never
-`e.g. …` and never a restatement of the label.
+**Drawer** — right side, 520px, `--shadow-float`, ESC and overlay-click to
+dismiss, focus trapped and restored to the trigger on close.
 
-`ChoiceField` and `ToggleField` cover scope controls. Both carry a helper line
-stating the consequence of the choice in plain language.
+**Accordion** — built on `<details>`/`<summary>`, so keyboard operation, screen
+reader semantics, and find-in-page expansion come from the platform.
 
-### Tables
-
-The primary data surface (company library, tracker, people). Hairline row
-separators, no vertical rules, no zebra striping. Header row: `mono-label`,
-`--text-muted`, sticky. Numeric and date columns right-aligned with
-`tabular-nums`. Whole row is the click target — implemented as a real link in
-the first cell with a stretched `::after`, so it keeps keyboard focus and an
-accessible name. Row actions appear as ghost buttons on hover and on
-`:focus-within`; an action that is the affordance for a state, like a stale row's
-`Re-run`, stays visible.
-
-Below 700px each row becomes a stacked block, with the column header moving into
-a mono label beside each value. Empty cells drop out rather than stacking as a
-bare label.
-
-### Status pill
-
-`--radius-pill`, `padding: 4px 10px`, `mono-label`. Fill and form per the status
-table in §2. Never more than one pill per row or card region.
-
-### Freshness dot
-
-6px circle + `body-sm` relative age ("researched 4 days ago"). Verdigris fresh,
-Crema aging, Ember stale. Stale rows always pair the dot with a visible "Re-run"
-ghost button — the color is a hint, the button is the affordance.
-
-### Tabs
-
-Underline style, `1px` Verdigris on the active tab, `--text-muted` on inactive.
-Count badges in `mono-data`. Roving `tabindex` with arrow, Home, and End keys.
-Tabs switch panels within one record — they never change the URL's meaning
-beyond a fragment, and they never hide something the user needs to compare
-against what's currently shown.
-
-### Drawer
-
-Right-side, 480px, `--shadow-float`, ESC and overlay-click to dismiss, focus
-trapped, focus restored to the trigger on close. Used for person detail and
-draft editing — anywhere the user needs detail without losing their place in a
-list.
-
-### Empty states
-
-An invitation, not an apology. `h3` naming the space, one line of `body-sm`
-explaining it, one primary button.
-
-- Company library: "Research your first company" → `Run research`
-- Tracker: "No outreach sent yet" → `View drafts`
-- Run detail, pre-start: "The agent hasn't chosen its tools yet" → `Start run`
-
-Never "No data available", never "Nothing here yet", never an illustration.
+**EmptyState** — an invitation, not an apology. An `h3` naming the space, one
+line explaining it, one primary button. Never "No data available", never an
+illustration.
 
 ---
 
 ## 6. The signature element: the extraction log
 
-This is the one thing the app should be remembered by. It gets the boldness
-budget; everything around it stays quiet.
+The one thing the app should be remembered by. It gets the boldness budget;
+everything around it stays quiet.
 
-**What it is.** A Roast-background inset panel that renders the agent's tool-use
-loop as a timed, numbered record — a brew log. Live during a run, permanent
-afterward as part of the run's provenance.
+A dark inset panel rendering the agent's tool-use loop as a timed, numbered
+record. Live during a run, permanent afterward as part of the run's provenance.
 
-**Structure.** Panel header: `mono-label` "Extraction log" left, running totals
-("4 calls · 7.4s") right. Then one row per tool call, separated by
-`--hairline-inset`:
+Panel header: `t-mono-label` "Extraction log" left, running totals
+("4 calls · 7.4s · 1 skipped") right. Then one row per tool call on a
+`26px | 1fr | auto` grid: bare index, tool name in mono, duration right-aligned,
+human-readable outcome beneath. Below 520px the duration drops to its own line.
 
-```
-01  web_search                                            1.8s
-    Zepto funding, category share, launches — 12 results
+**The running row** takes an amber tint and amber index, name, and duration. It
+is the only amber in the panel. A 2px bar under the last row fills toward
+completion.
 
-02  competitor_search                                     3.2s
-    6 competitors mapped in the same category
+**Numbering is load-bearing.** The calls are a genuine sequence — each was
+chosen in reaction to the previous result. Don't copy numbered markers to
+non-sequential lists. The index counts *calls*, not distinct tools.
 
-03  scrape_url                                               —
-    Skipped — Search results already covered the about page
+**Show skipped steps.** When the agent declines a tool, render the row struck
+through and state the reason. Most products hide this. Surfacing it is the
+visible proof that the agent reasoned rather than fanned out. Never suppress a
+skip. A tool that was never offered — `linkedin_search` on a run scoped without
+people — is not a skip and is not shown.
 
-04  linkedin_search                                       2.4s
-    Looking for growth and category leads
-```
+**Fallback mode.** With no LLM provider the orchestrator calls all four tools
+unconditionally. The run carries `fallback_mode: true` and the panel says so in
+an amber banner: "No provider configured — running all tools." Never let the
+fallback masquerade as agentic behaviour.
 
-Grid: `26px | 1fr | auto`. Index in `mono-data`/`--text-muted`; tool name in
-`mono-data` at `--text-on-inset`; the human-readable outcome beneath in
-`body-sm` at Ash. Duration right-aligned, `tabular-nums`. The index is rendered
-bare, not bracketed — see §12.5.
-
-Below 520px the duration drops to its own line under the tool name; the index
-column stays.
-
-**The running row** takes Crema on its top hairline, its index, its tool name,
-and its duration. It is the only Crema in the viewport. A 2px extraction bar
-under the last row fills toward completion.
-
-**Numbering is load-bearing.** The calls genuinely are a sequence — order
-carries information the reader needs, because each call was chosen in reaction
-to the previous result. This is the case where numbered markers earn their
-place; do not copy the pattern to non-sequential lists elsewhere in the app. The
-index counts *calls*, not distinct tools: an agent that searches twice shows two
-rows.
-
-**Show skipped steps.** When the agent declines a tool, render the row with the
-tool name struck through in Ash and state the reason. Most products would hide
-this. Surfacing it is the single most persuasive detail in the interface — it's
-the visible proof that the agent reasoned rather than fanned out. Never suppress
-a skip.
-
-Skips are collected after the tool loop ends: the agent is asked to close with
-one `SKIPPED: tool_name -- reason` line per tool it didn't call, and
-`orchestrator._parse_skip_reasons` turns those into steps. A tool that was never
-offered to the agent — `linkedin_search` when the run was scoped without people —
-is not a skip and is not shown.
-
-**Failure text.** Ember is 2.9:1 on Roast and cannot be used for text inside the
-panel. Failed rows use `--ember-on-inset`, and always pair the color with a
-written "Failed —" label.
-
-**Fallback mode.** When no LLM provider is configured the orchestrator calls all
-four tools unconditionally. The run carries `fallback_mode: true` and the log
-says so plainly at the top of the panel: "No provider configured — running all
-tools." Do not let the fallback masquerade as agentic behaviour.
-
-**Semantics.** The panel is an `<ol>` with `aria-live="polite"`. The extraction
-bar is a `role="progressbar"` with a real `aria-valuenow`. Only genuinely new
-rows animate; a poll that re-renders the list must not re-animate it.
+**Semantics.** An `<ol>` with `aria-live="polite"`. The bar is a
+`role="progressbar"` with a real `aria-valuenow`. Only genuinely new rows
+animate; a poll that re-renders the list must not re-animate it.
 
 ---
 
 ## 7. Information architecture
 
-Ten routes. Detail lives in tabs and drawers, not in more pages — every
-additional route is something a user has to learn.
+Ten routes. Detail lives in tabs and drawers, not in more pages.
 
-### Public
+**Public** — `/` landing, `/login` (stub for planned multi-user support).
 
-**1. `/` — Landing.** Most visitors arrive from GitHub and decide in ten seconds
-whether to clone. The hero is **a real extraction log replaying**, showing the
-agent choosing `web_search`, then deciding it needs `competitor_search`, then
-skipping the scrape. Show the claim working rather than describing it. The
-replay never renders an empty panel — it holds the finished log, then restarts
-from the first row. Below: what you get (brief, playbook, people), the
-self-hosted argument (no accounts, no telemetry, MIT), setup in four commands.
+**Workspace** — `/app` dashboard (stat row, in flight, follow-ups due, recent
+briefs, aging soon), `/research/new`, `/runs/:id`, `/companies`,
+`/companies/:slug`, `/outreach`, `/tracker`, `/settings`.
 
-### Workspace
+### The landing page
 
-**2. `/app` — Dashboard.** Answers "what's happening": runs in flight, recent
-briefs, cache entries approaching 30 days, and **follow-ups due**.
-`IntelBoxRepository.find_follow_ups_due` already exists in the backend and
-nothing surfaces it — this page is where that becomes visible.
+Most visitors arrive from GitHub and decide in ten seconds whether to clone.
 
-**3. `/research/new` — New research.** Company, category, plus scope: research
-depth, whether to look for decision-makers at all, force-refresh to bypass
-cache. State the consequence in plain language ("this will re-run every tool the
-agent chooses") rather than hiding it.
+1. **Hero** — a rotating verb in the headline (search / compare / read / skip),
+   beside a real extraction log replaying. The verb slot is sized to the longest
+   word so the line never reflows; the replay never renders an empty panel.
+2. **The loop** — the six pipeline stages as a numbered grid.
+3. **Three things that make it different** — legible, portable, private.
+4. **Setup** — three commands on an inset panel.
+5. **FAQ** — an accordion.
+6. **Closing call to action**, then footer.
 
-**4. `/runs/:id` — Run detail.** The extraction log, then results settling in
-beneath it. Tabs once complete: Brief · Competitors · People · Drafts.
-
-**5. `/companies` — Company library.** The biggest gap in the original UI: every
-profile is persisted with a 30-day cache and nothing lets you browse it. Table
-of company, category, last researched, freshness, people found, outreach status.
-Sortable, searchable, stale rows flagged.
-
-**6. `/companies/:slug` — Company profile.** The persisted brief as a readable
-document — this is where Source Serif earns its place. Competitors and people as
-tabs. Re-run in the header, showing cache age.
-
-**7. `/outreach` — Outreach.** Draft queue grouped by company. Edit, approve,
-mark sent. Draft editing in a drawer, because you're comparing drafts rather
-than navigating away from them.
-
-**8. `/tracker` — Tracker.** Sent / opened / replied as a table with a follow-up
-column. Deliberately not a kanban — this is a data-review task, and kanban would
-be decoration. Manual updates via `POST /track`; the same table absorbs
-automated follow-up detection later with no redesign.
-
-**9. `/settings` — Settings.** Tabbed: **Provider** (with a live indicator of
-which provider is actually resolving — `agent/llm/` auto-detects from whichever
-key is set and that's otherwise invisible), **Search** (SearXNG URL + health
-check), **Storage** (MCP/Mongo connection state), **Cache** (TTL). Do not render
-`google-genai` as configurable; it's an unused dependency and showing it implies
-a code path that doesn't exist.
-
-**10. `/login` — Auth.** Stub for the planned multi-user support so the shell
-doesn't need rebuilding later. It says accounts aren't wired up rather than
-pretending to authenticate.
+Show the claim working rather than describing it.
 
 ### Deliberately not pages
 
-Person detail (drawer), competitor comparison (tab on the company profile),
-report export (an action, not a destination).
+Person detail (drawer), competitor comparison (tab), report export (an action).
 
 ---
 
 ## 8. Copy rules
 
-Words are design material. Same intentionality as spacing.
-
-- **Sentence case** everywhere except `mono-label` eyebrows.
+- **Sentence case** everywhere except `t-mono-label` eyebrows.
 - **Buttons name what happens**, verb first: `Run research`, `Mark sent`,
-  `Re-run`, `Save changes`. Never `Submit`, `OK`, `Go`.
-- **An action keeps its name through the flow.** The button that says `Run
-  research` produces a state that says "Researching", and a result that says
-  "Research complete."
-- **User's vocabulary, not the code's.** "Research depth", never "tool
-  fan-out". "Outreach status", never "tracker state". "Last researched", never
-  "cache TTL" outside the settings page.
-- **Errors say what broke and what to do.** One sentence, no `Error:` prefix, no
-  first person, never a raw exception. "SearXNG didn't respond. Check the URL in
-  settings." Not "Error: I was unable to complete the request."
-- **No "successfully", no "please", no "simply" or "just".** The success state is
-  the success message. `Draft saved`, not `Your draft was saved successfully!`
-- **Use contractions.** "Can't reach the database", not "Cannot".
-- **"Your", not "my".** "Your companies", never "My companies".
-- No exclamation marks in system copy. No emoji anywhere.
+  `Re-run`. Never `Submit`, `OK`, `Go`.
+- **An action keeps its name through the flow.** `Run research` produces
+  "Researching", then "Research complete."
+- **User's vocabulary, not the code's.** "Research depth", never "tool fan-out".
+  "Last researched", never "cache TTL" outside settings.
+- **Errors say what broke and what to do.** One sentence, no `Error:` prefix,
+  no raw exception.
+- **No "successfully", no "please", no "simply" or "just".**
+- **Use contractions.** **"Your", not "my".**
+- No exclamation marks. No emoji. Em dashes in rendered prose — `--` is a code
+  comment convention and looks like a typo on screen.
 
 ---
 
@@ -568,111 +337,79 @@ Words are design material. Same intentionality as spacing.
 
 Not negotiable, and not announced in the UI:
 
-- Responsive to 360px. The rail collapses, tables become stacked rows below
-  700px, the extraction log stays legible at every width.
-- Visible keyboard focus on every interactive element — a 3px Verdigris ring,
-  offset so it stays visible on a Verdigris fill. Never `outline: none` without
-  a replacement.
-- Full keyboard operation: tab order follows visual order, drawers and dialogs
-  trap focus and restore it on close, ESC dismisses. A skip link is the first
-  tab stop on every workspace screen.
+- Responsive to 360px. The rail collapses, tables stack below 700px, the
+  extraction log stays legible at every width.
+- Visible keyboard focus on every interactive element, offset so it survives an
+  amber fill. Never `outline: none` without a replacement.
+- Full keyboard operation: tab order follows visual order, drawers trap focus
+  and restore it, ESC dismisses, a skip link is the first tab stop.
 - `prefers-reduced-motion` respected everywhere.
-- Semantic HTML. The extraction log is an ordered list. Live regions
-  (`aria-live="polite"`) announce new log entries and run completion.
-- Every icon-only control has an `aria-label`; decorative icons are
+- Semantic HTML. The extraction log is an ordered list; the FAQ is
+  `<details>`; the fit score is a `role="meter"`.
+- Every icon-only control has an `aria-label`; decorative glyphs are
   `aria-hidden`.
-- Text contrast 4.5:1 minimum, verified against both themes.
-- No information conveyed by color alone.
+- Text contrast 4.5:1 minimum, verified in both themes.
+- No information conveyed by colour alone.
 
 ---
 
 ## 10. Repo notes
 
-`frontend/` — React 18 + Vite 8, `react-router-dom`, no state library.
-
 - **`src/styles/tokens.css`** is the only place raw values live. Everything else
-  is a CSS Module beside its component. There are no inline `style={}` objects;
-  they can't express focus states, media queries, or `prefers-reduced-motion`.
+  is a CSS Module beside its component. No inline `style={}` objects — they
+  can't express focus states, media queries, or `prefers-reduced-motion`.
 - **`src/api/client.js`** is the only module that talks to the API.
-  **`src/api/adapters.js`** owns every derivation from the API shape to the view
-  shape, so components never parse a step key. Anything the backend doesn't send
-  is `null`, never approximated — the log is a record, and an invented duration
-  is worse than none.
-- **`VITE_USE_FIXTURES=1`** runs the whole UI against `src/fixtures/` instead of
-  a live backend. `fixtures/runs.js` covers every state in the §2 status table;
-  `fixtures/simulate.js` replays a scripted run against the wall clock so the
-  live states are reviewable without SearXNG, Mongo, and an LLM key. Any new
-  state needs a fixture, or it can't be reviewed.
-- **`src/hooks/useAgentRun.js`** is the only hook wired to the backend: `POST
-  /run`, then poll `GET /run/:id` every 2s until `completed | failed | cached`.
-  It is shared across screens through `app/RunContext.jsx` so navigating from
-  `/research/new` to `/runs/:id` doesn't restart the run.
-- **`react-markdown` + `Report.module.css`** render the brief. That container is
-  the only place that gets `--font-read`.
+  **`src/api/adapters.js`** owns every derivation from API shape to view shape.
+  Anything the backend doesn't send is `null`, never approximated.
+- **`VITE_USE_FIXTURES=1`** runs the whole UI off `src/fixtures/`, including a
+  run that replays against the wall clock. Any new state needs a fixture, or it
+  can't be reviewed.
+- **`src/hooks/useAgentRun.js`** is the only hook wired to the backend, shared
+  across screens through `app/RunContext.jsx`.
 
 Backend contract the UI depends on: `AgentStep` carries `kind`, `tool_name`,
 `duration_ms`, and a `skipped` status; `AgentRunRecord` carries `fallback_mode`.
-Steps are merged by `key` via `AgentRunRecord.apply_step` — anything that
-collects them must merge rather than append, or every call renders twice.
+Steps merge by `key` via `AgentRunRecord.apply_step`.
 
 ---
 
 ## 11. Reviewing your own work
 
-Before calling a screen done:
-
-1. Count the Crema. More than one *context*? Cut until one.
-2. Count the primary buttons. More than one? Demote.
-3. Is Source Serif anywhere outside a report body? Remove it.
-4. Any radius above 6px, any shadow on a non-floating element, any gradient?
-   Remove it.
-5. Does anything animate that isn't a new log entry arriving? Remove it.
-6. Read every string. Does it name what the user controls, or what the system
-   does internally? Rewrite toward the user.
-7. Turn the palette off — grayscale the screen. Is every state still
-   distinguishable? If not, the color was doing work a label should do.
-8. Run the axe pass in both themes. Zero violations, or it isn't done.
-9. Then remove one more thing.
+1. Count the amber. More than one *context* in a region? Cut until one.
+2. Count the primary buttons. More than one per view? Demote.
+3. Any gradient that isn't the closing call to action? Any shadow on a
+   non-floating element? Remove it.
+4. Does anything animate beyond the three sanctioned moments? Remove it.
+5. Read every string. Does it name what the user controls, or what the system
+   does internally? Rewrite toward the user. Check for `--` in prose.
+6. Grayscale the screen. Is every state still distinguishable?
+7. Run the axe pass in both themes. Zero violations, or it isn't done.
+8. Then remove one more thing.
 
 ---
 
-## 12. Amendments
+## 12. Changelog
 
-Changes to the original handoff, each with what forced it.
+**v2 — dark, amber.** The light coffee-lab palette was replaced wholesale after
+a design review against a reference product. Porcelain/Verdigris/Crema/Ash/Ember
+are gone; Schibsted Grotesk, IBM Plex Mono, and Source Serif are replaced by DM
+Sans and Geist Mono. Radii went from 6px to 12/16px. The report body no longer
+uses a serif — two faces, not three. Dark is the default: someone who has never
+touched the toggle gets the design as drawn rather than whatever their OS
+prefers.
 
-**12.1 — `--text-muted` in light mode: `#8C8579` (Ash) → `#6E685D`.**
-Ash measures 3.7:1 on Cup and 3.3:1 on Porcelain, against the 4.5:1 floor in §9.
-The original document anticipated this ("do not let Ash on Porcelain slip below
-this") but left `--text-muted` pointing at Ash. Muted text now uses a darkened
-Ash; the raw `--ash` token is unchanged and still used for dots, hairlines, and
-text on the Roast panel, where it measures 5.0:1.
+Three findings from that pass are worth keeping in mind, because each is a trap
+the first system fell into too:
 
-**12.2 — dark mode: `--text-muted` `#837C71` → `#928B7F` (was 4.2:1);
-`--accent` `#4A8A76` → `#529B84` (was 4.3:1 as text); `--text-on-accent`
-→ `#12100E`.**
-The accent change forced the third. Dark Verdigris has to clear 4.5:1 twice — as
-link and active-nav text on `--surface`, and under the label on a filled button —
-and those pull in opposite directions. No single green does both while carrying
-white text. Filled accent surfaces therefore take a dark label in dark mode, the
-way Crema pills already do in both.
+1. **A theme-flipping accent needs a theme-flipping label.** Light amber carries
+   a dark label; dark amber carries white. A single `--text-on-accent` value
+   fails one of the two at 3.6:1.
+2. **A surface that ignores the theme needs tokens that ignore the theme.** The
+   extraction log is dark in both modes, so light-theme greys on it measured
+   3.6:1 until it got its own `-inset` token set.
+3. **Rotating text must not resize its container.** The hero verb slot holds
+   hidden copies of every word so the headline never reflows mid-cycle.
 
-**12.3 — added `--ember-on-inset: #D9695C`.**
-Ember is 2.9:1 on Roast. Failure text inside the extraction log needs a
-lightened Ember at the same hue. Scoped to the inset panel; do not use it
-elsewhere.
-
-**12.4 — added `--text-on-ember: #FFFFFF`.**
-Once `--text-on-accent` became theme-dependent, Ember fills inherited a dark
-label in dark mode and dropped to 3.0:1. Ember is dark in both themes, so its
-label is white in both and needs its own token.
-
-**12.5 — extraction log index rendered `01`, not `[ 01 ]`.**
-§6 gave both a bracketed index in its example and a `26px` index column. `[ 01 ]`
-needs roughly 52px at `mono-data` and wrapped to three lines. The grid is the
-normative value; the brackets were ASCII framing.
-
-**12.6 — verification.**
-axe-core (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`) across all ten routes in
-both themes: zero violations. Keyboard behaviour that axe can't see — drawer
-focus trap, ESC, focus restoration, tab arrow keys, skip link — is covered by a
-scripted Playwright pass.
+**Carried over from v1:** the extraction log as the signature element, skips
+always visible with their reason, fixture mode as the review surface, bundled
+fonts, and the 4.5:1 floor verified by axe in both themes.

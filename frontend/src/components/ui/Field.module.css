@@ -13,9 +13,9 @@
 }
 
 .control {
-  height: 38px;
-  padding: 0 var(--space-3);
-  background: var(--surface);
+  height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--surface-raised);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius);
   font-family: var(--font-ui);
@@ -48,7 +48,7 @@ textarea.control {
 
 .invalid,
 .invalid:focus {
-  border-color: var(--ember);
+  border-color: var(--danger);
 }
 
 .helper {
@@ -56,7 +56,7 @@ textarea.control {
 }
 
 .error {
-  color: var(--ember);
+  color: var(--danger);
 }
 
 .fieldset {
@@ -84,12 +84,14 @@ textarea.control {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  height: 36px;
-  padding: 0 var(--space-3);
+  height: 40px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius);
+  background: var(--surface-raised);
   cursor: pointer;
   font-size: 14px;
+  font-weight: 500;
 }
 
 .choice:hover {
@@ -103,6 +105,8 @@ textarea.control {
 
 .choiceSelected {
   border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .toggleRow {

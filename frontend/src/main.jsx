@@ -6,10 +6,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import "@fontsource-variable/schibsted-grotesk";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/geist-mono";
 
 import "./styles/tokens.css";
 import "./styles/base.css";

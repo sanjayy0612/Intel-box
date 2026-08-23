@@ -1,0 +1,71 @@
+/* Role-fit score. The backend has scored every decision-maker since the first
+   version and nothing ever showed it. */
+
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 132px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.label {
+  color: var(--text-muted);
+}
+
+.value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition: transform var(--dur-slow) var(--ease);
+  }
+}
+
+/* Colour is a second channel only -- the band name and the number carry it. */
+.strong .fill {
+  background: var(--success);
+}
+
+.strong .value {
+  color: var(--success);
+}
+
+.likely .fill {
+  background: var(--accent);
+}
+
+.likely .value {
+  color: var(--accent);
+}
+
+.weak .fill {
+  background: var(--text-muted);
+}
+
+.weak .value {
+  color: var(--text-secondary);
+}

@@ -1,0 +1,90 @@
+/* Disclosure list, built on <details>/<summary> so keyboard, screen-reader, and
+   find-in-page behaviour come from the platform rather than from ARIA we'd have
+   to maintain. */
+
+.list {
+  border-top: 1px solid var(--hairline);
+}
+
+.item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6) 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  color: var(--accent);
+}
+
+.marker {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  color: var(--text-muted);
+}
+
+.marker::before,
+.marker::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.marker::after {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker::after {
+    transition: transform var(--dur-base) var(--ease);
+  }
+}
+
+.item[open] .marker {
+  color: var(--accent);
+}
+
+.item[open] .marker::after {
+  transform: rotate(0deg);
+}
+
+.answer {
+  padding: 0 var(--space-8) var(--space-6) 0;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item[open] .answer {
+    animation: reveal var(--dur-base) var(--ease) both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

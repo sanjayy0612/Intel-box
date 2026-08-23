@@ -31,6 +31,7 @@ export default function Button({
     styles.button,
     VARIANTS[variant] || styles.secondary,
     size === "small" ? styles.small : "",
+    size === "large" ? styles.large : "",
     fullWidth ? styles.fullWidth : "",
     className,
   ]

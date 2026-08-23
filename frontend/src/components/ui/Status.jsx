@@ -1,7 +1,8 @@
 /** Status pill and freshness dot -- the two indicators in the system.
  *
- *  Both draw from the status table in section 2. Do not invent a new colour for
- *  a new state; if a state isn't in that table, it isn't in the system yet.
+ *  Both draw from the status table in the design system. Do not invent a new
+ *  colour for a new state; if a state isn't in that table, it isn't in the
+ *  system yet.
  */
 
 import React from "react";
